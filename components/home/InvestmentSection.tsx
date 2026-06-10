@@ -17,7 +17,7 @@ export function InvestmentSection() {
             <p className="text-white/70 text-xs font-semibold uppercase tracking-widest mb-2">
               For investors
             </p>
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold mb-4 leading-snug">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-4 leading-snug">
               Why people buy with BlueRose
             </h2>
             <p className="text-white/80 text-sm sm:text-base mb-6 leading-relaxed">
@@ -26,7 +26,7 @@ export function InvestmentSection() {
             </p>
             <ul className="space-y-2.5 text-sm text-white/90 leading-relaxed">
               {benefits.map((benefit) => (
-                <li key={benefit} className="pl-4 border-l-2 border-white/25">
+                <li key={benefit} className="pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-white/40">
                   {benefit}
                 </li>
               ))}

@@ -15,13 +15,15 @@ function MediaCard({
   compact?: boolean;
 }) {
   return (
-    <article className={cn("card-interactive h-full flex flex-col")}>
-      <PropertyCollageImage
-        slot={getProjectImageSlot(item.title)}
-        alt={item.title}
-        aspectClass={compact ? "aspect-[4/3]" : "aspect-video"}
-        className="rounded-none"
-      />
+    <article className={cn("card-interactive group h-full flex flex-col")}>
+      <div className="overflow-hidden">
+        <PropertyCollageImage
+          slot={getProjectImageSlot(item.title)}
+          alt={item.title}
+          aspectClass={compact ? "aspect-[4/3]" : "aspect-video"}
+          className="rounded-none property-card-media"
+        />
+      </div>
       <div className={cn("flex flex-col flex-1", compact ? "p-3" : "p-5")}>
         <p className={cn("text-primary/70 font-medium uppercase tracking-wide", compact ? "text-[10px] mb-1" : "text-xs mb-2")}>
           {item.category}
@@ -66,7 +68,7 @@ export function MediaSection() {
 
         <Link
           href="/media#videos"
-          className="block mb-5 sm:mb-8 rounded-xl sm:rounded-2xl overflow-hidden border border-border group"
+          className="block mb-5 sm:mb-8 rounded-xl sm:rounded-2xl overflow-hidden border border-border group active:opacity-95 transition-opacity"
         >
           <div className="aspect-[16/10] sm:aspect-[21/9] relative">
             <Image

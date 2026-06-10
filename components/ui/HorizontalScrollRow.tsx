@@ -5,10 +5,11 @@ interface HorizontalScrollRowProps {
   className?: string;
 }
 
-export function HorizontalScrollRow({ children, className }: HorizontalScrollRowProps) {
-  return (
-    <div className={cn("mobile-scroll-row", className)}>{children}</div>
-  );
+export function HorizontalScrollRow({
+  children,
+  className,
+}: HorizontalScrollRowProps) {
+  return <div className={cn("mobile-scroll-row", className)}>{children}</div>;
 }
 
 interface ScrollItemProps {

@@ -7,7 +7,7 @@ export function PropertyFinder() {
   return (
     <section className="relative -mt-6 sm:-mt-10 md:-mt-12 z-10 pb-4">
       <div className="section-container">
-        <div className="surface-card p-4 sm:p-6 md:p-8">
+        <div className="surface-card p-4 sm:p-6 md:p-8 shadow-card sm:shadow-soft">
           <div className="mb-5 sm:mb-6">
             <h2 className="font-heading text-xl sm:text-2xl font-semibold text-text mb-2">
               Find a property

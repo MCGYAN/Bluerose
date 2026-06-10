@@ -19,7 +19,8 @@
   input,
   select,
   textarea,
-  button {
+  button,
+  a {
     @apply touch-manipulation;
   }
 
@@ -62,29 +63,31 @@
   }
 
   .card-interactive {
-    @apply surface-card overflow-hidden transition-shadow duration-200;
-    @apply hover:shadow-card hover:border-primary/15;
+    @apply surface-card overflow-hidden;
+    @apply transition-[box-shadow,border-color,transform] duration-200 ease-out;
+    @apply hover:shadow-card hover:border-primary/20;
+    @apply active:scale-[0.99] active:shadow-soft;
   }
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 font-semibold rounded-lg min-h-[48px];
     @apply bg-primary text-white px-7 py-3.5;
-    @apply hover:bg-primary-dark active:bg-primary-dark;
-    @apply transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2;
+    @apply hover:bg-primary-dark active:bg-primary-dark active:scale-[0.98];
+    @apply transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2;
   }
 
   .btn-outline-white {
     @apply inline-flex items-center justify-center gap-2 font-semibold rounded-lg min-h-[48px];
     @apply border-2 border-white text-white px-7 py-3.5;
-    @apply hover:bg-white hover:text-primary;
-    @apply transition-colors duration-150;
+    @apply hover:bg-white hover:text-primary active:scale-[0.98];
+    @apply transition-all duration-150;
   }
 
   .form-field {
     @apply w-full px-4 py-3.5 rounded-lg border border-border bg-white;
     @apply text-base sm:text-sm text-text;
     @apply focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40;
-    @apply transition-colors duration-150 min-h-[48px];
+    @apply active:border-primary/30 transition-all duration-150 min-h-[48px];
   }
 
   .form-textarea {
@@ -106,9 +109,10 @@
   }
 
   .mobile-scroll-row {
-    @apply flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory;
+    @apply flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory scroll-smooth;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .mobile-scroll-row::-webkit-scrollbar {
@@ -117,31 +121,50 @@
 
   .tab-pill {
     @apply px-4 sm:px-5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 min-h-[44px];
-    @apply transition-colors duration-150 border;
+    @apply transition-all duration-150 border;
+    @apply active:scale-[0.97];
   }
 
   .tab-pill-active {
-    @apply bg-primary text-white border-primary;
+    @apply bg-primary text-white border-primary shadow-soft;
   }
 
   .tab-pill-inactive {
-    @apply bg-white text-text/70 border-border hover:border-primary/30 hover:text-primary;
+    @apply bg-white text-text/70 border-border;
+    @apply hover:border-primary/30 hover:text-primary active:bg-primary/5;
   }
 
   .page-hero {
     @apply bg-primary py-10 sm:py-14 md:py-16 border-b border-primary-dark/30;
   }
 
+  /* Glass morphism — header only */
   .site-header {
-    @apply sticky top-0 z-50 bg-white border-b border-border;
+    @apply sticky top-0 z-50;
+    @apply bg-white/80 backdrop-blur-xl backdrop-saturate-150;
+    @apply border-b border-white/60;
+    @apply transition-[background-color,box-shadow,border-color] duration-300;
   }
 
   .site-header-scrolled {
-    @apply shadow-soft;
+    @apply bg-white/90 backdrop-blur-2xl;
+    @apply border-border/50 shadow-soft;
+  }
+
+  .mobile-nav-link {
+    @apply block px-3 py-3.5 text-sm font-medium text-text rounded-lg;
+    @apply transition-colors duration-150;
+    @apply active:bg-primary/10 active:text-primary;
+  }
+
+  .mobile-nav-sublink {
+    @apply block px-3 py-2.5 text-sm text-text-muted rounded-lg;
+    @apply transition-colors duration-150;
+    @apply active:bg-primary/5 active:text-primary;
   }
 
   .text-link {
-    @apply text-primary font-medium hover:underline underline-offset-4;
+    @apply text-primary font-medium hover:underline underline-offset-4 active:opacity-80;
   }
 
   .list-check {
@@ -159,5 +182,28 @@
 
   .admin-table-wrap {
     @apply overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0;
+  }
+
+  .property-card-media {
+    @apply transition-transform duration-300 ease-out;
+    @apply group-hover:scale-[1.03] group-active:scale-[1.02];
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    .card-interactive,
+    .btn-primary,
+    .btn-outline-white,
+    .tab-pill,
+    .property-card-media {
+      @apply transition-none;
+    }
+    .card-interactive:active,
+    .btn-primary:active,
+    .btn-outline-white:active,
+    .tab-pill:active {
+      transform: none;
+    }
   }
 }

@@ -25,16 +25,16 @@ export function PropertyCard({
   return (
     <article className={cn("card-interactive group", className)}>
       <Link href={`/properties/${id}`} className="block">
-        <div className="relative overflow-hidden">
+        <div className="relative overflow-hidden bg-border/30">
           <PropertyCollageImage
             slot={getPropertyImageSlot(id)}
             alt={name}
             aspectClass={compact ? "aspect-[4/3]" : "aspect-video"}
-            className="rounded-none"
+            className={cn("rounded-none property-card-media")}
           />
           <span
             className={cn(
-              "absolute top-3 right-3 font-medium rounded-md bg-white/95 px-2 py-0.5 border border-border/60 text-text/80",
+              "absolute top-3 right-3 font-medium rounded-md bg-white/95 px-2 py-0.5 border border-border/60 text-text/80 shadow-soft",
               compact ? "text-[10px]" : "text-xs"
             )}
           >
@@ -47,7 +47,8 @@ export function PropertyCard({
         <Link href={`/properties/${id}`} className="block">
           <h3
             className={cn(
-              "font-heading font-semibold text-text leading-snug group-hover:text-primary transition-colors",
+              "font-heading font-semibold text-text leading-snug transition-colors duration-150",
+              "group-hover:text-primary group-active:text-primary",
               compact ? "text-sm line-clamp-2 mb-1.5" : "text-lg sm:text-xl mb-2"
             )}
           >

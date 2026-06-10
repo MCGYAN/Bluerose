@@ -51,7 +51,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -88,25 +88,25 @@ export function Header() {
               >
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-text/80 hover:text-primary rounded-md transition-colors"
+                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-text/80 hover:text-primary rounded-md transition-colors duration-150"
                 >
                   {item.label}
                   {item.dropdown && (
                     <ChevronDown
                       className={cn(
-                        "w-3.5 h-3.5 opacity-50 transition-transform duration-150",
+                        "w-3.5 h-3.5 opacity-50 transition-transform duration-200",
                         openDropdown === item.label && "rotate-180"
                       )}
                     />
                   )}
                 </Link>
                 {item.dropdown && openDropdown === item.label && (
-                  <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-lg border border-border py-1.5 z-50 shadow-card">
+                  <div className="absolute top-full left-0 mt-1.5 w-52 bg-white rounded-lg border border-border py-1.5 z-50 shadow-card">
                     {item.dropdown.map((sub) => (
                       <Link
                         key={sub.label}
                         href={sub.href}
-                        className="block px-4 py-2 text-sm text-text/75 hover:text-primary hover:bg-background transition-colors"
+                        className="block px-4 py-2 text-sm text-text/75 hover:text-primary hover:bg-background transition-colors duration-150"
                       >
                         {sub.label}
                       </Link>
@@ -123,7 +123,7 @@ export function Header() {
             </Button>
           </div>
 
-          <div className="flex items-center gap-1 xl:hidden">
+          <div className="flex items-center gap-1.5 xl:hidden">
             <Button
               href="/contact#site-visit"
               size="sm"
@@ -133,15 +133,20 @@ export function Header() {
             </Button>
             <button
               type="button"
-              className="p-2.5 rounded-md hover:bg-background min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className={cn(
+                "p-2.5 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors duration-150",
+                mobileOpen
+                  ? "bg-primary/10 text-primary"
+                  : "text-text hover:bg-primary/5 active:bg-primary/10"
+              )}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
-                <X className="w-6 h-6 text-text" />
+                <X className="w-6 h-6" />
               ) : (
-                <Menu className="w-6 h-6 text-text" />
+                <Menu className="w-6 h-6" />
               )}
             </button>
           </div>
@@ -151,19 +156,27 @@ export function Header() {
       {mobileOpen && (
         <>
           <div
-            className="fixed inset-0 top-16 bg-black/30 z-40 xl:hidden"
+            className="fixed inset-0 top-16 bg-text/25 z-40 xl:hidden transition-opacity"
             onClick={closeMobile}
             aria-hidden="true"
           />
-          <div className="fixed inset-x-0 top-16 bottom-0 z-50 xl:hidden bg-white border-t border-border overflow-y-auto overscroll-contain">
-            <nav className="section-container py-4 pb-8">
+          <div
+            className={cn(
+              "fixed inset-x-0 top-16 bottom-0 z-50 xl:hidden overflow-y-auto overscroll-contain",
+              "bg-white border-t border-border shadow-card"
+            )}
+          >
+            <nav className="section-container py-3 pb-6">
               {navItems.map((item) => (
-                <div key={item.label} className="border-b border-border last:border-0">
+                <div key={item.label} className="border-b border-border/70 last:border-0">
                   {item.dropdown ? (
                     <>
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between px-1 py-3.5 text-sm font-medium text-text"
+                        className={cn(
+                          "flex w-full items-center justify-between mobile-nav-link",
+                          mobileExpanded === item.label && "text-primary bg-primary/5"
+                        )}
                         onClick={() =>
                           setMobileExpanded(
                             mobileExpanded === item.label ? null : item.label
@@ -173,37 +186,46 @@ export function Header() {
                         <span>{item.label}</span>
                         <ChevronDown
                           className={cn(
-                            "w-4 h-4 text-text/40 transition-transform duration-150",
-                            mobileExpanded === item.label && "rotate-180"
+                            "w-4 h-4 text-text/40 transition-transform duration-200",
+                            mobileExpanded === item.label && "rotate-180 text-primary"
                           )}
                         />
                       </button>
-                      {mobileExpanded === item.label && (
-                        <div className="pb-3 pl-2 space-y-0.5">
-                          <Link
-                            href={item.href}
-                            className="block px-3 py-2 text-sm font-medium text-primary"
-                            onClick={closeMobile}
-                          >
-                            View all
-                          </Link>
-                          {item.dropdown.map((sub) => (
+                      <div
+                        className={cn(
+                          "grid transition-[grid-template-rows] duration-200 ease-out",
+                          mobileExpanded === item.label
+                            ? "grid-rows-[1fr]"
+                            : "grid-rows-[0fr]"
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="pb-2 pl-1 space-y-0.5">
                             <Link
-                              key={sub.label}
-                              href={sub.href}
-                              className="block px-3 py-2 text-sm text-text/70 hover:text-primary"
+                              href={item.href}
+                              className="mobile-nav-sublink font-medium text-primary"
                               onClick={closeMobile}
                             >
-                              {sub.label}
+                              View all
                             </Link>
-                          ))}
+                            {item.dropdown.map((sub) => (
+                              <Link
+                                key={sub.label}
+                                href={sub.href}
+                                className="mobile-nav-sublink"
+                                onClick={closeMobile}
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </>
                   ) : (
                     <Link
                       href={item.href}
-                      className="block px-1 py-3.5 text-sm font-medium text-text hover:text-primary"
+                      className="mobile-nav-link"
                       onClick={closeMobile}
                     >
                       {item.label}
@@ -211,7 +233,7 @@ export function Header() {
                   )}
                 </div>
               ))}
-              <div className="pt-5 pb-[env(safe-area-inset-bottom)]">
+              <div className="pt-4 pb-[env(safe-area-inset-bottom)]">
                 <Button href="/contact#site-visit" size="md" className="w-full">
                   Book Site Visit
                 </Button>

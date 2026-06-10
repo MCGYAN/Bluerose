@@ -26,13 +26,15 @@ function ProjectCard({
   compact?: boolean;
 }) {
   return (
-    <article className={cn("card-interactive h-full flex flex-col", compact && "text-sm")}>
-      <PropertyCollageImage
-        slot={getProjectImageSlot(project.name)}
-        alt={project.name}
-        aspectClass={compact ? "aspect-[4/3]" : "aspect-video"}
-        className="rounded-none"
-      />
+    <article className={cn("card-interactive group h-full flex flex-col", compact && "text-sm")}>
+      <div className="overflow-hidden">
+        <PropertyCollageImage
+          slot={getProjectImageSlot(project.name)}
+          alt={project.name}
+          aspectClass={compact ? "aspect-[4/3]" : "aspect-video"}
+          className="rounded-none property-card-media"
+        />
+      </div>
       <div className={cn("flex flex-col flex-1", compact ? "p-3" : "p-4 sm:p-5")}>
         <h3
           className={cn(

@@ -19,18 +19,18 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center font-body font-semibold rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:ring-offset-2 disabled:opacity-50 min-h-[44px]";
+    "inline-flex items-center justify-center font-body font-semibold rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:ring-offset-2 disabled:opacity-50 min-h-[44px] active:scale-[0.98]";
 
   const variants = {
-    primary: "bg-primary text-white hover:bg-primary-dark border border-primary",
+    primary: "bg-primary text-white hover:bg-primary-dark active:bg-primary-dark border border-primary",
     secondary: "bg-secondary text-white hover:bg-secondary/90 border border-secondary",
     outline:
-      "border border-primary text-primary bg-white hover:bg-primary hover:text-white",
+      "border border-primary text-primary bg-white hover:bg-primary hover:text-white active:bg-primary active:text-white",
     outlineLight:
       "border-2 border-white text-white bg-transparent hover:bg-white hover:text-primary",
     white:
       "bg-white !text-primary border border-white hover:bg-white/90 hover:!text-primary",
-    ghost: "text-primary hover:bg-primary/5",
+    ghost: "text-primary hover:bg-primary/5 active:bg-primary/10",
   };
 
   const sizes = {

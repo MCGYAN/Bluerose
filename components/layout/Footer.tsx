@@ -93,7 +93,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="block py-0.5 text-[11px] sm:text-xs lg:text-sm text-text-muted hover:text-primary transition-colors leading-snug"
+                        className="block py-1.5 text-[11px] sm:text-xs lg:text-sm text-text-muted hover:text-primary active:text-primary active:bg-primary/5 rounded-md px-1 -mx-1 transition-colors leading-snug"
                       >
                         {link.label}
                       </Link>
